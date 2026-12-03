@@ -2,3 +2,5 @@ CLAUDE.md
 AGENTS.md
 
 DOCKER-CHANGES.md
+.venv/*
+__pycache__/

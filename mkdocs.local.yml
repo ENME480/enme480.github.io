@@ -1,0 +1,8 @@
+# Local preview config: same as mkdocs.yml but without the `social` plugin,
+# which needs the native Cairo library (not available on Windows by default).
+# Usage: .venv/Scripts/mkdocs serve -f mkdocs.local.yml
+INHERIT: mkdocs.yml
+plugins:
+  - search
+  - blog
+  - include-markdown
