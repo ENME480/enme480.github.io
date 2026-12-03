@@ -76,7 +76,7 @@
 <meta property="twitter:title" content="Weeks 13-15 — Final Project - ENME480 — Introduction to Robotics" />
 <meta property="twitter:description" content="ENME480 at the University of Maryland, Fall 2026 — kinematics, dynamics and ROS 2 on UR3e arms, with a vision-guided final project" />
 <meta property="twitter:image" content="https://enme480.github.io/assets/images/social/labs/week-13.png" />
-<meta name="site-build" content="ffbccb6caae6"></head>
+<meta name="site-build" content="dfb6471d5b9a"></head>
   
   
     
@@ -1137,6 +1137,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 4: Complete the scripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tips-for-completing-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tips for completing the code:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2032,6 +2049,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 4: Complete the scripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tips-for-completing-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tips for completing the code:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2196,47 +2230,63 @@
 <h2 id="procedure-for-setup-using-gazebo">Procedure for Setup using Gazebo</h2>
 <p>The repository has been updated to include updated simulation tools and helper scripts so you'll need to pull the latest version</p>
 <p>Before doing that, take a backup of your current <code>/src</code> folder so that you don't accidentally lose access to your previous work.</p>
-<p><code>bash     cd     mkdir -p backup/week13     cp -r ~/ENME480_mrc/src/ ~/backup/week13</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>backup/week13
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cp<span class="w"> </span>-r<span class="w"> </span>~/ENME480_mrc/src/<span class="w"> </span>~/backup/week13
+</span></code></pre></div>
 <p>Next, we pull the latest version of the repository</p>
-<p><code>bash     cd ~/ENME480_mrc     git checkout .     git pull</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/ENME480_mrc
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>checkout<span class="w"> </span>.
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>git<span class="w"> </span>pull
+</span></code></pre></div>
 <p>Next, we pull the latest version of the helper package repository (project starter code):</p>
-<p><code>bash     cd ~/ENME480_mrc/src/     git clone https://github.com/ENME480/enme480_project.git</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/ENME480_mrc/src/
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ENME480/enme480_project.git
+</span></code></pre></div>
 <h3 id="step-2-build-and-run-docker">Step 2: Build and run docker</h3>
 <p><strong>For MacOS/VM users</strong>, change Line no. 4 in the docker file <code>humble-enme480_ur3e.Dockerfile</code> at <code>~/ENME480_mrc/docker</code></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># BEFORE
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>FROM osrf/ros:humble-desktop AS humble-mod_desktop
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a># AFTER
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>FROM arm64v8/ros:humble AS humble-mod_desktop
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a># BEFORE
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>FROM osrf/ros:humble-desktop AS humble-mod_desktop
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a># AFTER
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>FROM arm64v8/ros:humble AS humble-mod_desktop
 </span></code></pre></div>
 <p><strong>Do not do this on anything other than a MAC!</strong> MACs require code that has been compiled in a special way in order to work and this code does not work on other computers!</p>
 <p><strong>For Everyone</strong>, run</p>
-<p><code>bash     cd ~/ENME480_mrc/docker/     userid=$(id -u) groupid=$(id -g) docker compose -f humble-enme480_ur3e-compose.yml build</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>~/ENME480_mrc/docker/
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nv">userid</span><span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="w"> </span><span class="nv">groupid</span><span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>humble-enme480_ur3e-compose.yml<span class="w"> </span>build
+</span></code></pre></div>
 <p>Create the <code>startDocker.sh</code> and <code>connectToDocker.sh</code> scripts again if you haven't yet</p>
-<p>For people <strong>not</strong> using the Nvidia container, run:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"#"</span><span class="s1">'!'</span><span class="s2">"/bin/bash\nexport userid=</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2"> groupid=</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="s2">\ncd ~/ENME480_mrc/docker\ndocker compose -f humble-enme480_ur3e-compose.yml run --rm enme480_ur3e-docker"</span><span class="w"> </span>&gt;<span class="w"> </span>startDocker.sh
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"#"</span><span class="s1">'!'</span><span class="s2">"/bin/bash\ncontainer="</span><span class="s1">'$(docker ps | grep docker-enme480_ur3e-docker-run | cut -b 1-12)'</span><span class="s2">"\necho Found running container "</span><span class="s1">'$container'</span><span class="s2">". Connecting...\ndocker exec -ti "</span><span class="s1">'$container'</span><span class="s2">" bash"</span><span class="w"> </span>&gt;<span class="w"> </span>connectToDocker.sh
-</span></code></pre></div></p>
-<p>For people who <strong>are</strong> using the Nvidia container, run:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"#"</span><span class="s1">'!'</span><span class="s2">"/bin/bash\nexport userid=</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2"> groupid=</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="s2">\ncd ~/ENME480_mrc/docker\ndocker compose -f humble-enme480_ur3e-nvidia-compose.yml run --rm enme480_ur3e-docker"</span><span class="w"> </span>&gt;<span class="w"> </span>startDocker.sh
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"#"</span><span class="s1">'!'</span><span class="s2">"/bin/bash\ncontainer="</span><span class="s1">'$(docker ps | grep docker-enme480_ur3e-docker-run | cut -b 1-12)'</span><span class="s2">"\necho Found running container "</span><span class="s1">'$container'</span><span class="s2">". Connecting...\ndocker exec -ti "</span><span class="s1">'$container'</span><span class="s2">" bash"</span><span class="w"> </span>&gt;<span class="w"> </span>connectToDocker.sh
-</span></code></pre></div></p>
+<p>For people <strong>not</strong> using the Nvidia container, run:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"#"</span><span class="s1">'!'</span><span class="s2">"/bin/bash\nexport userid=</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2"> groupid=</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="s2">\ncd ~/ENME480_mrc/docker\ndocker compose -f humble-enme480_ur3e-compose.yml run --rm enme480_ur3e-docker"</span><span class="w"> </span>&gt;<span class="w"> </span>startDocker.sh
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"#"</span><span class="s1">'!'</span><span class="s2">"/bin/bash\ncontainer="</span><span class="s1">'$(docker ps | grep docker-enme480_ur3e-docker-run | cut -b 1-12)'</span><span class="s2">"\necho Found running container "</span><span class="s1">'$container'</span><span class="s2">". Connecting...\ndocker exec -ti "</span><span class="s1">'$container'</span><span class="s2">" bash"</span><span class="w"> </span>&gt;<span class="w"> </span>connectToDocker.sh
+</span></code></pre></div>
+<p>For people who <strong>are</strong> using the Nvidia container, run:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"#"</span><span class="s1">'!'</span><span class="s2">"/bin/bash\nexport userid=</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2"> groupid=</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="s2">\ncd ~/ENME480_mrc/docker\ndocker compose -f humble-enme480_ur3e-nvidia-compose.yml run --rm enme480_ur3e-docker"</span><span class="w"> </span>&gt;<span class="w"> </span>startDocker.sh
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"#"</span><span class="s1">'!'</span><span class="s2">"/bin/bash\ncontainer="</span><span class="s1">'$(docker ps | grep docker-enme480_ur3e-docker-run | cut -b 1-12)'</span><span class="s2">"\necho Found running container "</span><span class="s1">'$container'</span><span class="s2">". Connecting...\ndocker exec -ti "</span><span class="s1">'$container'</span><span class="s2">" bash"</span><span class="w"> </span>&gt;<span class="w"> </span>connectToDocker.sh
+</span></code></pre></div>
 <p>To start the docker container, run</p>
-<p><code>bash     bash startDocker.sh</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>bash<span class="w"> </span>startDocker.sh
+</span></code></pre></div>
 <p>To connect to the same docker container from another terminal, run</p>
-<p><code>bash     bash connectToDocker.sh</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>bash<span class="w"> </span>connectToDocker.sh
+</span></code></pre></div>
 <h3 id="step-3-build-the-workspace">Step 3: Build the workspace</h3>
 <p>Once in the docker container, we build the workspace for the simulation</p>
-<p><code>bash     cd ~/enme480_ws     colcon build --symlink-install</code>
+<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">cd</span><span class="w"> </span>~/enme480_ws
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install
+</span></code></pre></div>
 <code>--symlink-install</code> speeds Python iteration by avoiding rebuilds for script-only changes.</p>
 <p>Once done, source it</p>
-<p><code>bash     cd ~/enme480_ws     source install/setup.bash</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">cd</span><span class="w"> </span>~/enme480_ws
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</span></code></pre></div>
 <h3 id="step-4-complete-the-scripts">Step 4: Complete the scripts</h3>
 <p>You need to complete the following scripts:</p>
 <ul>
@@ -2244,6 +2294,14 @@
 <li><code>main_pipeline.py</code></li>
 <li><code>kinematic_functions.py</code></li>
 </ul>
+<p>&lt;!--</p>
+<h4 id="tips-for-completing-the-code">Tips for completing the code:</h4>
+<div class="language-text highlight"><pre><span></span><code>- There are two functions in main_pipeline you need to write: process_blocks(...) and move_blocks(...)
+    - process_blocks(...) is meant to take in an image of multiple blocks on the table and do the higher level logic of choosing what order to mvoe them in
+    - move_blocks(...) defines the actual motion the block will take - we want the arm to position itself over the block, move down, toggle the gripper, move up, move above the final location, move down, release the gripper and move back up 
+- current_positiong is a variable used within the gripper_control(...) to prevent the robot arm from moving when the gripper is toggled on. Make sure you are setting it in your and properly passing it to the control message when toggling the gripper.
+</code></pre></div>
+<p>--&gt; </p>
 <h3 id="step-5-run-the-programs">Step 5: Run the programs</h3>
 <ul>
 <li>You can use <code>tmux</code> to manage multiple panes. Create panes to work as needed:</li>
@@ -2253,21 +2311,25 @@
 <p><code>Ctrl+A v</code>  # Split vertically</p>
 </li>
 <li>
-<p><strong>Terminal/Pane 1:</strong> Launch MRC UR3e Gazebo simulation in one of the <code>tmux</code> panes:
-      <code>ros2 launch enme480_gazebo enme480_ur3e_cubes.launch.py</code></p>
+<p><strong>Terminal/Pane 1:</strong> Launch MRC UR3e Gazebo simulation in one of the <code>tmux</code> panes:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>enme480_gazebo<span class="w"> </span>enme480_ur3e_cubes.launch.py
+</span></code></pre></div>
 </li>
 <li>
-<p><strong>Terminal/Pane 2:</strong> Launch MRC UR3e sim control package in a different <code>tmux</code> pane:
-      <code>ros2 launch ur3e_mrc_sim ur3e_enme480.launch.py</code></p>
+<p><strong>Terminal/Pane 2:</strong> Launch MRC UR3e sim control package in a different <code>tmux</code> pane:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>ur3e_mrc_sim<span class="w"> </span>ur3e_enme480.launch.py
+</span></code></pre></div>
 </li>
 <li>
-<p><strong>Terminal/Pane 3:</strong> Run the perspective matrix calculator for Gazebo in a different <code>tmux</code> pane:
-      <code>ros2 run enme480_project perspective_gazebo</code></p>
+<p><strong>Terminal/Pane 3:</strong> Run the perspective matrix calculator for Gazebo in a different <code>tmux</code> pane:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>enme480_project<span class="w"> </span>perspective_gazebo
+</span></code></pre></div>
 <p>Click the points on the edge of the table in a clockwise order starting from the left-bottom corner. Press <code>q</code> when you see the blue dot near the middle cube in a separate window.</p>
 </li>
 <li>
-<p><strong>Terminal/Pane 3:</strong> Once your <code>main_pipeline</code> and <code>block_detection_aruco</code> scripts are completed, you can use the same <code>tmux</code> pane to test your script:
-      <code>ros2 run enme480_project main_pipeline</code></p>
+<p><strong>Terminal/Pane 3:</strong> Once your <code>main_pipeline</code> and <code>block_detection_aruco</code> scripts are completed, you can use the same <code>tmux</code> pane to test your script:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>enme480_project<span class="w"> </span>main_pipeline
+</span></code></pre></div>
 </li>
 </ul>
 </div>
@@ -2276,53 +2338,96 @@
 <ul>
 <li>Update the repository to be on the latest commit</li>
 </ul>
-<p><code>cd ~/rosPackages/ENME480_mrc       git checkout .       git pull</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nb">cd</span><span class="w"> </span>~/rosPackages/ENME480_mrc
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>git<span class="w"> </span>checkout<span class="w"> </span>.
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>git<span class="w"> </span>pull
+</span></code></pre></div>
 <ul>
 <li>Repeat for the ur3e_enme480 repository</li>
 </ul>
-<p>If folder does not exist,
-  <code>cd ~/rosPackages/ENME480_mrc/src       git clone https://github.com/ENME480/ur3e_enme480.git</code></p>
+<p>If folder does not exist,</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nb">cd</span><span class="w"> </span>~/rosPackages/ENME480_mrc/src
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ENME480/ur3e_enme480.git
+</span></code></pre></div>
 <p>else:</p>
-<p><code>cd ~/rosPackages/ENME480_mrc/src/enme480_project       git checkout ral-main       git checkout .       git pull</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nb">cd</span><span class="w"> </span>~/rosPackages/ENME480_mrc/src/enme480_project
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>git<span class="w"> </span>checkout<span class="w"> </span>ral-main
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>git<span class="w"> </span>checkout<span class="w"> </span>.
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>git<span class="w"> </span>pull
+</span></code></pre></div>
 <ul>
-<li>Start the container (run the command from the <code>docker</code> folder):
-    <code>cd ~/rosPackages/ENME480_mrc/docker         docker compose -f humble-enme480_ur3e-compose.yml run --rm enme480_ur3e-docker</code></li>
-<li>Once inside the container, build your development workspace:
-    <code>cd enme480_ws         colcon build --symlink-install</code></li>
-<li>Source your development workspace:
-    <code>source install/setup.bash</code></li>
-<li>Use <code>tmux</code> to manage multiple panes. Create 4 panes to work with an UR3e arm:</li>
+<li>
+<p>Start the container (run the command from the <code>docker</code> folder):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">cd</span><span class="w"> </span>~/rosPackages/ENME480_mrc/docker
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>humble-enme480_ur3e-compose.yml<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>enme480_ur3e-docker
+</span></code></pre></div>
+</li>
+<li>
+<p>Once inside the container, build your development workspace:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nb">cd</span><span class="w"> </span>enme480_ws
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install
+</span></code></pre></div>
+</li>
+<li>
+<p>Source your development workspace:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</span></code></pre></div>
+</li>
+<li>
+<p>Use <code>tmux</code> to manage multiple panes. Create 4 panes to work with an UR3e arm:</p>
+</li>
 <li><code>tmux</code>      # Start a new session</li>
 <li><code>Ctrl+A b</code>  # Split horizontally</li>
 <li><code>Ctrl+A v</code>  # Split vertically</li>
-<li>Launch the UR3e driver in one of the tmux panes:
-    <code>ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur3e robot_ip:=192.168.77.22 kinematics_params_file:=${HOME}/enme480_ws/config/ur3e_mrc.yaml</code></li>
-<li>On the teaching pendant start the program that allows ROS2 communication:
-    <code>Programs--&gt;URCaps--&gt;External Control--&gt;Control_by_MRC_ur3e_pc</code></li>
-<li>Launch MRC UR3e package in a different <code>tmux</code> pane:
-    <code>ros2 launch ur3e_mrc ur3e_enme480.launch</code></li>
-<li>Launch your node to move the arm / run your program in another <code>tmux</code> pane: <code>ros2 run {your node name}</code> or <code>ros2 launch {your launch file}</code></li>
+<li>
+<p>Launch the UR3e driver in one of the tmux panes:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>ur_robot_driver<span class="w"> </span>ur_control.launch.py<span class="w"> </span>ur_type:<span class="o">=</span>ur3e<span class="w"> </span>robot_ip:<span class="o">=</span><span class="m">192</span>.168.77.22<span class="w"> </span>kinematics_params_file:<span class="o">=</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/enme480_ws/config/ur3e_mrc.yaml
+</span></code></pre></div>
+</li>
+<li>
+<p>On the teaching pendant start the program that allows ROS2 communication:
+    <code>Programs--&gt;URCaps--&gt;External Control--&gt;Control_by_MRC_ur3e_pc</code></p>
+</li>
+<li>
+<p>Launch MRC UR3e package in a different <code>tmux</code> pane:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>ur3e_mrc<span class="w"> </span>ur3e_enme480.launch
+</span></code></pre></div>
+</li>
+<li>
+<p>Launch your node to move the arm / run your program in another <code>tmux</code> pane: <code>ros2 run {your node name}</code> or <code>ros2 launch {your launch file}</code></p>
+</li>
 </ul>
 <p>Run the perspective warping code to get a new matrix for your table. Press <code>q</code> when you get a blue dot at <code>(175,175)</code> in a separate window.</p>
-<p><code>cd ~/enme480_ws/src/enme480_project/enme480_project     python3 get_perspective_warping_with_aruco.py</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nb">cd</span><span class="w"> </span>~/enme480_ws/src/enme480_project/enme480_project
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>python3<span class="w"> </span>get_perspective_warping_with_aruco.py
+</span></code></pre></div>
 <p>Testing the <code>block_detection_aruco</code> node. You can visualize the marker positions in <code>rviz</code> once you run this script.</p>
 <ul>
 <li>In a new terminal in the docker container, launch the camera node:</li>
 </ul>
-<p><code>bash     ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>usb_cam<span class="w"> </span>usb_cam_node_exe<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>brightness:<span class="o">=</span><span class="m">200</span><span class="w"> </span>--ros-args<span class="w"> </span>--remap<span class="w"> </span>image_raw:<span class="o">=</span>/camera
+</span></code></pre></div>
 <h4 id="troubleshooting">Troubleshooting:</h4>
 <p>If you get a Pydantic error run the following command</p>
-<p><code>bash     sudo pip install pydantic==1.10.9</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">pydantic</span><span class="o">==</span><span class="m">1</span>.10.9
+</span></code></pre></div>
 <p>Once the camera node is up and running, run the following command in a seperate terminal:</p>
-<p><code>bash     ros2 run enme480_project aruco_tracker</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>enme480_project<span class="w"> </span>aruco_tracker
+</span></code></pre></div>
 <p>It will publish data under two topics <code>/aruco_detection/image</code> and <code>/aruco_detection/positions</code></p>
 <p>You can view the image using</p>
-<p><code>bash     ros2 run rqt_image_view rqt_image_view</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>rqt_image_view<span class="w"> </span>rqt_image_view
+</span></code></pre></div>
 <p>and it should show the same image in the window as the one you saw with <code>aruco_detection_test.py</code>, once you select the topic.</p>
 <p>Running the camera node</p>
-<p><code>ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>usb_cam<span class="w"> </span>usb_cam_node_exe<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>brightness:<span class="o">=</span><span class="m">200</span><span class="w"> </span>--ros-args<span class="w"> </span>--remap<span class="w"> </span>image_raw:<span class="o">=</span>/camera
+</span></code></pre></div>
 <p>Running the main_pipeline (Call TAs before you run this)</p>
-<p><code>ros2 run enme480_project main_pipeline</code></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>enme480_project<span class="w"> </span>main_pipeline
+</span></code></pre></div>
+<p>Tips for safe testing: 
+- You can lower the speed of the arm on the tablet (in the bottom middle of the screen) for safer testing
+- For your first few tests, don't have the robot go directly to the height of the block, add a 20-40mm offset to the height and slowly walk down to the height of the block</p>
 </div>
 </div>
 </div>
