@@ -239,6 +239,10 @@ This script is where you will sequence and strategize the pick-and-place process
       cd ~/rosPackages/ENME480_mrc
       git checkout .
       git pull
+      cd ~/rosPackages/ENME480_mrc/src/enme480_project
+      git checkout ral-main
+      git checkout .
+      git pull
       ```
 
     * Repeat for the ur3e_enme480 repository
