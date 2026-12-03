@@ -3,6 +3,7 @@
 ## Objective
 
 The objective of this project is to control the UR3e to move (at least) three AR-tagged blocks to desired positions using the camera image as input. We will use OpenCV for processing the image data. The program will also integrate the functions of previous lab assignments (camera calibration, perspective transforms, FK/IK, and ROS nodes). The major objectives are the following
+
 - Use OpenCV functions to find the centroid of each block
 - Convert the pixel coordinates in an image to coordinates in the world frame using a perspective matrix
 - Move the blocks from the detected positions to predefined desired positions (e.g. out of the workspace, stack a tower)
@@ -21,19 +22,18 @@ The project package should be located on the local lab machines in RAL. You can 
 
 The nodes have been added to the `setup.py` file, so you do not need to add that. You will find five scripts as listed in the table below:
 
-| Script Name  | Description       |
-| :---------------: |:---------------|
-| `get_perspective_warping_with_aruco.py` | Script to create the perspective matrix |
-| `perspective_gazebo.py` | Script to create the perspective matrix in Gazebo |
-| `aruco_detection_test.py` | Script to test the perspective transform and get coordinates of the blocks in table frame |
-| `block_detection_aruco.py` | ROS Node for detecting blocks, uses the same function and changes from `aruco_detection_test.py`|
-| `kinematic_functions.py` | Script to insert all of your FK and IK functions from previous labs |
-| `main_pipeline.py` | The main pipeline to strategize and sequence movement of the blocks |
+|                Script Name                | Description                                                                                        |
+| :---------------------------------------: | :------------------------------------------------------------------------------------------------- |
+| `get_perspective_warping_with_aruco.py` | Script to create the perspective matrix                                                            |
+|         `perspective_gazebo.py`         | Script to create the perspective matrix in Gazebo                                                  |
+|        `aruco_detection_test.py`        | Script to test the perspective transform and get coordinates of the blocks in table frame          |
+|       `block_detection_aruco.py`       | ROS Node for detecting blocks, uses the same function and changes from `aruco_detection_test.py` |
+|        `kinematic_functions.py`        | Script to insert all of your FK and IK functions from previous labs                                |
+|           `main_pipeline.py`           | The main pipeline to strategize and sequence movement of the blocks                                |
 
 Please do not edit anything outside the given code snippets (it will lead to errors which will be difficult to identify)
 
 You can try out the code in simulation before coming to the lab to check if your logic works.
-
 
 ## Script Descriptions
 
@@ -67,21 +67,18 @@ This script is where you will sequence and strategize the pick-and-place process
 
 1. `move_arm()`
 
-    This function will take in the desired joint positions and publish them using the message data structure given in the code comments. It should only command arm motion (not change the gripper state).
-
+   This function will take in the desired joint positions and publish them using the message data structure given in the code comments. It should only command arm motion (not change the gripper state).
 2. `gripper_control()`
 
-    This function will take in the desired state of the gripper and publish it using the message data structure given in the code comments. It should toggle the gripper while holding the current arm configuration.
-
+   This function will take in the desired state of the gripper and publish it using the message data structure given in the code comments. It should toggle the gripper while holding the current arm configuration.
 3. `move_block()`
 
-    Here, you need to work on giving the sequence of positions you want the block to move to for moving a block from an initial position to a final position. Keep in mind that every block needs to be picked up, raised, and then moved. Do not give it a sequence that drags the block across the table.
-
+   Here, you need to work on giving the sequence of positions you want the block to move to for moving a block from an initial position to a final position. Keep in mind that every block needs to be picked up, raised, and then moved. Do not give it a sequence that drags the block across the table.
 4. `process_blocks()`
 
-    This function is where you will enter the strategy and sorting method to place the blocks in their desired positions given their IDs and predefined destinations. This is also where you decide how many stacks you make and in what order you move the blocks.
+   This function is where you will enter the strategy and sorting method to place the blocks in their desired positions given their IDs and predefined destinations. This is also where you decide how many stacks you make and in what order you move the blocks.
 
-## Running your Scripts    
+## Running your Scripts
 
 === "Gazebo Simulation"
 
@@ -91,26 +88,15 @@ This script is where you will sequence and strategize the pick-and-place process
 
     Before doing that, take a backup of your current `/src` folder so that you don't accidentally lose access to your previous work.
 
-    ```bash
-    cd
-    mkdir -p backup/week13
-    cp -r ~/ENME480_mrc/src/ ~/backup/week13
-    ```
+    ``bash     cd     mkdir -p backup/week13     cp -r ~/ENME480_mrc/src/ ~/backup/week13     ``
 
     Next, we pull the latest version of the repository
 
-    ```bash
-    cd ~/ENME480_mrc
-    git checkout .
-    git pull
-    ```
+    ``bash     cd ~/ENME480_mrc     git checkout .     git pull     ``
 
     Next, we pull the latest version of the helper package repository (project starter code):
 
-    ```bash
-    cd ~/ENME480_mrc/src/
-    git clone https://github.com/ENME480/enme480_project.git
-    ```
+    ``bash     cd ~/ENME480_mrc/src/     git clone https://github.com/ENME480/enme480_project.git     ``
 
     ### Step 2: Build and run docker
 
@@ -128,10 +114,7 @@ This script is where you will sequence and strategize the pick-and-place process
 
     **For Everyone**, run
 
-    ```bash
-    cd ~/ENME480_mrc/docker/
-    userid=$(id -u) groupid=$(id -g) docker compose -f humble-enme480_ur3e-compose.yml build
-    ```
+    ``bash     cd ~/ENME480_mrc/docker/     userid=$(id -u) groupid=$(id -g) docker compose -f humble-enme480_ur3e-compose.yml build     ``
 
     Create the `startDocker.sh` and `connectToDocker.sh` scripts again if you haven't yet
 
@@ -146,7 +129,7 @@ This script is where you will sequence and strategize the pick-and-place process
 
     For people who **are** using the Nvidia container, run:
     ```bash
-    cd 
+    cd
 
     echo -e "#"'!'"/bin/bash\nexport userid=$(id -u) groupid=$(id -g)\ncd ~/ENME480_mrc/docker\ndocker compose -f humble-enme480_ur3e-nvidia-compose.yml run --rm enme480_ur3e-docker" > startDocker.sh
 
@@ -155,32 +138,22 @@ This script is where you will sequence and strategize the pick-and-place process
 
     To start the docker container, run
 
-    ```bash
-    bash startDocker.sh
-    ```
+    ``bash     bash startDocker.sh     ``
 
     To connect to the same docker container from another terminal, run
 
-    ```bash
-    bash connectToDocker.sh
-    ```
+    ``bash     bash connectToDocker.sh     ``
 
     ### Step 3: Build the workspace
 
     Once in the docker container, we build the workspace for the simulation
 
-    ```bash
-    cd ~/enme480_ws
-    colcon build --symlink-install
-    ```
+    ``bash     cd ~/enme480_ws     colcon build --symlink-install     ``
     `--symlink-install` speeds Python iteration by avoiding rebuilds for script-only changes.
 
     Once done, source it
 
-    ```bash
-    cd ~/enme480_ws
-    source install/setup.bash
-    ```
+    ``bash     cd ~/enme480_ws     source install/setup.bash     ``
 
     ### Step 4: Complete the scripts
 
@@ -190,7 +163,6 @@ This script is where you will sequence and strategize the pick-and-place process
     - `main_pipeline.py`
     - `kinematic_functions.py`
 
-
     ### Step 5: Run the programs
 
       * You can use `tmux` to manage multiple panes. Create panes to work as needed:
@@ -198,149 +170,101 @@ This script is where you will sequence and strategize the pick-and-place process
       * `Ctrl+A b`  # Split horizontally
       * `Ctrl+A v`  # Split vertically
 
-
       * **Terminal/Pane 1:** Launch MRC UR3e Gazebo simulation in one of the `tmux` panes:
-          ```
-          ros2 launch enme480_gazebo enme480_ur3e_cubes.launch.py
-          ```
+          ``          ros2 launch enme480_gazebo enme480_ur3e_cubes.launch.py          ``
       * **Terminal/Pane 2:** Launch MRC UR3e sim control package in a different `tmux` pane:
-          ```
-          ros2 launch ur3e_mrc_sim ur3e_enme480.launch.py
-          ```
+          ``          ros2 launch ur3e_mrc_sim ur3e_enme480.launch.py          ``
 
       * **Terminal/Pane 3:** Run the perspective matrix calculator for Gazebo in a different `tmux` pane:
-          ```
-          ros2 run enme480_project perspective_gazebo
-          ```
+          ``          ros2 run enme480_project perspective_gazebo          ``
 
           Click the points on the edge of the table in a clockwise order starting from the left-bottom corner. Press `q` when you see the blue dot near the middle cube in a separate window.
 
       * **Terminal/Pane 3:** Once your `main_pipeline` and `block_detection_aruco` scripts are completed, you can use the same `tmux` pane to test your script:
-          ```
-          ros2 run enme480_project main_pipeline
-          ```
+          ``          ros2 run enme480_project main_pipeline          ``
 
 === "Tests in RAL"
 
     ## Procedure for Setup in RAL
 
-
     * Update the repository to be on the latest commit
 
-      ```
-      cd ~/rosPackages/ENME480_mrc
-      git checkout .
-      git pull
-      ```
+      ``      cd ~/rosPackages/ENME480_mrc       git checkout .       git pull      ``
 
     * Repeat for the ur3e_enme480 repository
 
       If folder does not exist,
-      ```
-      cd ~/rosPackages/ENME480_mrc/src
-      git clone https://github.com/ENME480/ur3e_enme480.git
-      ```
+      ``      cd ~/rosPackages/ENME480_mrc/src       git clone https://github.com/ENME480/ur3e_enme480.git      ``
 
       else:
 
-      ```
-      cd ~/rosPackages/ENME480_mrc/src/enme480_project
-      git checkout ral-main
-      git checkout .
-      git pull
-      ```
+      ``      cd ~/rosPackages/ENME480_mrc/src/enme480_project       git checkout ral-main       git checkout .       git pull      ``
 
     * Start the container (run the command from the `docker` folder):
-        ```
-        cd ~/rosPackages/ENME480_mrc/docker
-        docker compose -f humble-enme480_ur3e-compose.yml run --rm enme480_ur3e-docker
-        ```
+        ``        cd ~/rosPackages/ENME480_mrc/docker         docker compose -f humble-enme480_ur3e-compose.yml run --rm enme480_ur3e-docker        ``
     * Once inside the container, build your development workspace:
-        ```
-        cd enme480_ws
-        colcon build --symlink-install
-        ```
+        ``        cd enme480_ws         colcon build --symlink-install        ``
     * Source your development workspace:
-        ```
-        source install/setup.bash
-        ```
+        ``        source install/setup.bash        ``
     * Use `tmux` to manage multiple panes. Create 4 panes to work with an UR3e arm:
       * `tmux`      # Start a new session
       * `Ctrl+A b`  # Split horizontally
       * `Ctrl+A v`  # Split vertically
     * Launch the UR3e driver in one of the tmux panes:
-        ```
-        ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur3e robot_ip:=192.168.77.22 kinematics_params_file:=${HOME}/enme480_ws/config/ur3e_mrc.yaml
-        ```
+        ``        ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur3e robot_ip:=192.168.77.22 kinematics_params_file:=${HOME}/enme480_ws/config/ur3e_mrc.yaml        ``
     * On the teaching pendant start the program that allows ROS2 communication:
-        `
-        Programs-->URCaps-->External Control-->Control_by_MRC_ur3e_pc
-        `
+        `        Programs-->URCaps-->External Control-->Control_by_MRC_ur3e_pc        `
     * Launch MRC UR3e package in a different `tmux` pane:
-        ```
-        ros2 launch ur3e_mrc ur3e_enme480.launch
-        ```
+        ``        ros2 launch ur3e_mrc ur3e_enme480.launch        ``
     * Launch your node to move the arm / run your program in another `tmux` pane: `ros2 run {your node name}` or `ros2 launch {your launch file}`
 
     Run the perspective warping code to get a new matrix for your table. Press `q` when you get a blue dot at `(175,175)` in a separate window.
 
-    ```
-    cd ~/enme480_ws/src/enme480_project/enme480_project
-    python3 get_perspective_warping_with_aruco.py
-    ```
+    ``    cd ~/enme480_ws/src/enme480_project/enme480_project     python3 get_perspective_warping_with_aruco.py    ``
 
     Testing the `block_detection_aruco` node. You can visualize the marker positions in `rviz` once you run this script.
 
     - In a new terminal in the docker container, launch the camera node:
 
-    ```bash
-    ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200
-    ```
+    ``bash     ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200     ``
 
     #### Troubleshooting:
     If you get a Pydantic error run the following command
 
-    ```bash
-    sudo pip install pydantic==1.10.9
-    ```
+    ``bash     sudo pip install pydantic==1.10.9     ``
 
     Once the camera node is up and running, run the following command in a seperate terminal:
 
-    ```bash
-    ros2 run enme480_project aruco_tracker
-    ```
+    ``bash     ros2 run enme480_project aruco_tracker     ``
 
     It will publish data under two topics `/aruco_detection/image` and `/aruco_detection/positions`
 
     You can view the image using
 
-    ```bash
-    ros2 run rqt_image_view rqt_image_view
-    ```
+    ``bash     ros2 run rqt_image_view rqt_image_view     ``
 
     and it should show the same image in the window as the one you saw with `aruco_detection_test.py`, once you select the topic.
 
     Running the camera node
 
-    ```
-    ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200
-    ```
+    ``    ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200    ``
 
     Running the main_pipeline (Call TAs before you run this)
 
-    ```
-    ros2 run enme480_project main_pipeline
-    ```
+    ``    ros2 run enme480_project main_pipeline    ``
 
 ## Submission Requirements
 
 Please submit one single PDF containing the following:
 
 - Pseudo code (and optionally flowchart) for detecting and moving the block (no specific format needed)
-    - Do not provide the Python code here, only Pseudo code is needed - [What is a pseudo code?](https://www.geeksforgeeks.org/dsa/what-is-pseudocode-a-complete-tutorial/)
-    - Pseudo code is needed for the entire project, ie. the entire workflow starting from calibrating camera to detecting blocks to moving the blocks
+  - Do not provide the Python code here, only Pseudo code is needed - [What is a pseudo code?](https://www.geeksforgeeks.org/dsa/what-is-pseudocode-a-complete-tutorial/)
+  - Pseudo code is needed for the entire project, ie. the entire workflow starting from calibrating camera to detecting blocks to moving the blocks
 - Math for camera frame to table frame (your intuition behind the perspective warping, and transformation from camera frame to image frame)
 - Video of pick and place task on UR3e (as a link (GDrive/YouTube) in the report)
+  - Video 1: pick and move out of workspace (all three blocks)
+  - Video 2: stack a tower of three blocks outside the workspace (any order of colors)
 
+**Extra Credit:** Video submission: Do an inversion of the tower and create a tower at another position inside the workspace
 
 Note: Running the simulation isn't necessary for the final project. It is just given on the Wiki to aid you in trying out your logic.

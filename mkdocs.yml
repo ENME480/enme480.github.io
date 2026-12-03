@@ -139,7 +139,7 @@ nav:
       - Understanding topics: ros2-tutorials/understanding-topics.md
   - Resources:
       - Overview: resources.md
-      - Kinematics Reference: kinematics-reference.md
+      #- Kinematics Reference: kinematics-reference.md
       - UR3e DH Table: assets/docs/dh_table.pdf
   - Help: help.md
   - Site Map: site-map.md
