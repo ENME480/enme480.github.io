@@ -76,7 +76,7 @@
 <meta property="twitter:title" content="Weeks 13-15 — Final Project - ENME480 — Introduction to Robotics" />
 <meta property="twitter:description" content="ENME480 at the University of Maryland, Fall 2026 — kinematics, dynamics and ROS 2 on UR3e arms, with a vision-guided final project" />
 <meta property="twitter:image" content="https://enme480.github.io/assets/images/social/labs/week-13.png" />
-<meta name="site-build" content="6d1b876b6a1b"></head>
+<meta name="site-build" content="28b88ed4d90d"></head>
   
   
     
@@ -1181,23 +1181,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Procedure for Setup in RAL">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Troubleshooting:
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -2093,23 +2076,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Procedure for Setup in RAL">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Troubleshooting:
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -2216,12 +2182,12 @@
 <ol>
 <li><code>move_arm()</code></li>
 </ol>
-<p>This function will take in the desired joint positions and publish them using the message data structure given in the code comments. It should only command arm motion (not change the gripper state).
-2. <code>gripper_control()</code></p>
-<p>This function will take in the desired state of the gripper and publish it using the message data structure given in the code comments. It should toggle the gripper while holding the current arm configuration.
-3. <code>move_block()</code></p>
+<p>This function will take in the desired joint positions and publish them using the message data structure given in the code comments. It should only command arm motion (not change the gripper state).</p>
+<ol>
+<li><code>move_block()</code></li>
+</ol>
 <p>Here, you need to work on giving the sequence of positions you want the block to move to for moving a block from an initial position to a final position. Keep in mind that every block needs to be picked up, raised, and then moved. Do not give it a sequence that drags the block across the table.
-4. <code>process_blocks()</code></p>
+3. <code>process_blocks()</code></p>
 <p>This function is where you will enter the strategy and sorting method to place the blocks in their desired positions given their IDs and predefined destinations. This is also where you decide how many stacks you make and in what order you move the blocks.</p>
 <h2 id="running-your-scripts">Running your Scripts</h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Gazebo Simulation</label><label for="__tabbed_1_2">Tests in RAL</label></div>
@@ -2397,21 +2363,16 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>ur3e_mrc<span class="w"> </span>ur3e_enme480.launch
 </span></code></pre></div>
 </li>
-<li>
-<p>Launch your node to move the arm / run your program in another <code>tmux</code> pane: <code>ros2 run {your node name}</code> or <code>ros2 launch {your launch file}</code></p>
-</li>
 </ul>
 <p>Run the perspective warping code to get a new matrix for your table. Press <code>q</code> when you get a blue dot at <code>(175,175)</code> in a separate window.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nb">cd</span><span class="w"> </span>~/enme480_ws/src/enme480_project/enme480_project
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>python3<span class="w"> </span>get_perspective_warping_with_aruco.py
 </span></code></pre></div>
-<p>Testing the <code>block_detection_aruco</code> node. You can visualize the marker positions in <code>rviz</code> once you run this script.</p>
 <ul>
 <li>In a new terminal in the docker container, launch the camera node:</li>
 </ul>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>usb_cam<span class="w"> </span>usb_cam_node_exe<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>brightness:<span class="o">=</span><span class="m">200</span><span class="w"> </span>--ros-args<span class="w"> </span>--remap<span class="w"> </span>image_raw:<span class="o">=</span>/camera
 </span></code></pre></div>
-<h4 id="troubleshooting">Troubleshooting:</h4>
 <p>If you get a Pydantic error run the following command</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">pydantic</span><span class="o">==</span><span class="m">1</span>.10.9
 </span></code></pre></div>
@@ -2423,15 +2384,18 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>rqt_image_view<span class="w"> </span>rqt_image_view
 </span></code></pre></div>
 <p>and it should show the same image in the window as the one you saw with <code>aruco_detection_test.py</code>, once you select the topic.</p>
-<p>Running the camera node</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>usb_cam<span class="w"> </span>usb_cam_node_exe<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>brightness:<span class="o">=</span><span class="m">200</span><span class="w"> </span>--ros-args<span class="w"> </span>--remap<span class="w"> </span>image_raw:<span class="o">=</span>/camera
-</span></code></pre></div>
 <p>Running the main_pipeline (Call TAs before you run this)</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>enme480_project<span class="w"> </span>main_pipeline
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>enme480_project<span class="w"> </span>main_pipeline
 </span></code></pre></div>
-<p>Tips for safe testing: 
-- You can lower the speed of the arm on the tablet (in the bottom middle of the screen) for safer testing
-- For your first few tests, don't have the robot go directly to the height of the block, add a 20-40mm offset to the height and slowly walk down to the height of the block</p>
+<p>Tips for safe testing: </p>
+<ul>
+<li>
+<p>You can lower the speed of the arm on the tablet (in the bottom middle of the screen) for safer testing</p>
+</li>
+<li>
+<p>For your first few tests, don't have the robot go directly to the height of the block, add a 20-40mm offset to the height and slowly walk down to the height of the block</p>
+</li>
+</ul>
 </div>
 </div>
 </div>
