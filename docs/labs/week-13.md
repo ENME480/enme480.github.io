@@ -68,13 +68,11 @@ This script is where you will sequence and strategize the pick-and-place process
 1. `move_arm()`
 
    This function will take in the desired joint positions and publish them using the message data structure given in the code comments. It should only command arm motion (not change the gripper state).
-2. `gripper_control()`
 
-   This function will take in the desired state of the gripper and publish it using the message data structure given in the code comments. It should toggle the gripper while holding the current arm configuration.
-3. `move_block()`
+2. `move_block()`
 
    Here, you need to work on giving the sequence of positions you want the block to move to for moving a block from an initial position to a final position. Keep in mind that every block needs to be picked up, raised, and then moved. Do not give it a sequence that drags the block across the table.
-4. `process_blocks()`
+3. `process_blocks()`
 
    This function is where you will enter the strategy and sorting method to place the blocks in their desired positions given their IDs and predefined destinations. This is also where you decide how many stacks you make and in what order you move the blocks.
 
@@ -296,7 +294,6 @@ This script is where you will sequence and strategize the pick-and-place process
         ```bash
         ros2 launch ur3e_mrc ur3e_enme480.launch
         ```
-    * Launch your node to move the arm / run your program in another `tmux` pane: `ros2 run {your node name}` or `ros2 launch {your launch file}`
 
     Run the perspective warping code to get a new matrix for your table. Press `q` when you get a blue dot at `(175,175)` in a separate window.
 
@@ -305,15 +302,12 @@ This script is where you will sequence and strategize the pick-and-place process
     python3 get_perspective_warping_with_aruco.py
     ```
 
-    Testing the `block_detection_aruco` node. You can visualize the marker positions in `rviz` once you run this script.
-
     - In a new terminal in the docker container, launch the camera node:
 
     ```bash
     ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200 --ros-args --remap image_raw:=/camera
     ```
 
-    #### Troubleshooting:
     If you get a Pydantic error run the following command
 
     ```bash
@@ -336,12 +330,6 @@ This script is where you will sequence and strategize the pick-and-place process
 
     and it should show the same image in the window as the one you saw with `aruco_detection_test.py`, once you select the topic.
 
-    Running the camera node
-
-    ```bash
-    ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200 --ros-args --remap image_raw:=/camera
-    ```
-
     Running the main_pipeline (Call TAs before you run this)
 
     ```bash
@@ -349,7 +337,9 @@ This script is where you will sequence and strategize the pick-and-place process
     ```
 
     Tips for safe testing: 
+
     - You can lower the speed of the arm on the tablet (in the bottom middle of the screen) for safer testing
+    
     - For your first few tests, don't have the robot go directly to the height of the block, add a 20-40mm offset to the height and slowly walk down to the height of the block
 
 ## Submission Requirements
