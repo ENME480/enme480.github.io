@@ -88,15 +88,26 @@ This script is where you will sequence and strategize the pick-and-place process
 
     Before doing that, take a backup of your current `/src` folder so that you don't accidentally lose access to your previous work.
 
-    ``bash     cd     mkdir -p backup/week13     cp -r ~/ENME480_mrc/src/ ~/backup/week13     ``
+    ```bash
+    cd
+    mkdir -p backup/week13
+    cp -r ~/ENME480_mrc/src/ ~/backup/week13
+    ```
 
     Next, we pull the latest version of the repository
 
-    ``bash     cd ~/ENME480_mrc     git checkout .     git pull     ``
+    ```bash
+    cd ~/ENME480_mrc
+    git checkout .
+    git pull
+    ```
 
     Next, we pull the latest version of the helper package repository (project starter code):
 
-    ``bash     cd ~/ENME480_mrc/src/     git clone https://github.com/ENME480/enme480_project.git     ``
+    ```bash
+    cd ~/ENME480_mrc/src/
+    git clone https://github.com/ENME480/enme480_project.git
+    ```
 
     ### Step 2: Build and run docker
 
@@ -114,11 +125,15 @@ This script is where you will sequence and strategize the pick-and-place process
 
     **For Everyone**, run
 
-    ``bash     cd ~/ENME480_mrc/docker/     userid=$(id -u) groupid=$(id -g) docker compose -f humble-enme480_ur3e-compose.yml build     ``
+    ```bash
+    cd ~/ENME480_mrc/docker/
+    userid=$(id -u) groupid=$(id -g) docker compose -f humble-enme480_ur3e-compose.yml build
+    ```
 
     Create the `startDocker.sh` and `connectToDocker.sh` scripts again if you haven't yet
 
     For people **not** using the Nvidia container, run:
+
     ```bash
     cd
 
@@ -128,6 +143,7 @@ This script is where you will sequence and strategize the pick-and-place process
     ```
 
     For people who **are** using the Nvidia container, run:
+
     ```bash
     cd
 
@@ -138,22 +154,32 @@ This script is where you will sequence and strategize the pick-and-place process
 
     To start the docker container, run
 
-    ``bash     bash startDocker.sh     ``
+    ```bash
+    bash startDocker.sh
+    ```
 
     To connect to the same docker container from another terminal, run
 
-    ``bash     bash connectToDocker.sh     ``
+    ```bash
+    bash connectToDocker.sh
+    ```
 
     ### Step 3: Build the workspace
 
     Once in the docker container, we build the workspace for the simulation
 
-    ``bash     cd ~/enme480_ws     colcon build --symlink-install     ``
+    ```bash
+    cd ~/enme480_ws
+    colcon build --symlink-install
+    ```
     `--symlink-install` speeds Python iteration by avoiding rebuilds for script-only changes.
 
     Once done, source it
 
-    ``bash     cd ~/enme480_ws     source install/setup.bash     ``
+    ```bash
+    cd ~/enme480_ws
+    source install/setup.bash
+    ```
 
     ### Step 4: Complete the scripts
 
@@ -163,6 +189,14 @@ This script is where you will sequence and strategize the pick-and-place process
     - `main_pipeline.py`
     - `kinematic_functions.py`
 
+    <!--
+    #### Tips for completing the code:
+        - There are two functions in main_pipeline you need to write: process_blocks(...) and move_blocks(...)
+            - process_blocks(...) is meant to take in an image of multiple blocks on the table and do the higher level logic of choosing what order to mvoe them in
+            - move_blocks(...) defines the actual motion the block will take - we want the arm to position itself over the block, move down, toggle the gripper, move up, move above the final location, move down, release the gripper and move back up 
+        - current_positiong is a variable used within the gripper_control(...) to prevent the robot arm from moving when the gripper is toggled on. Make sure you are setting it in your and properly passing it to the control message when toggling the gripper. 
+    --> 
+
     ### Step 5: Run the programs
 
       * You can use `tmux` to manage multiple panes. Create panes to work as needed:
@@ -171,17 +205,29 @@ This script is where you will sequence and strategize the pick-and-place process
       * `Ctrl+A v`  # Split vertically
 
       * **Terminal/Pane 1:** Launch MRC UR3e Gazebo simulation in one of the `tmux` panes:
-          ``          ros2 launch enme480_gazebo enme480_ur3e_cubes.launch.py          ``
+
+          ```bash
+          ros2 launch enme480_gazebo enme480_ur3e_cubes.launch.py
+          ```
       * **Terminal/Pane 2:** Launch MRC UR3e sim control package in a different `tmux` pane:
-          ``          ros2 launch ur3e_mrc_sim ur3e_enme480.launch.py          ``
+
+          ```bash
+          ros2 launch ur3e_mrc_sim ur3e_enme480.launch.py
+          ```
 
       * **Terminal/Pane 3:** Run the perspective matrix calculator for Gazebo in a different `tmux` pane:
-          ``          ros2 run enme480_project perspective_gazebo          ``
+
+          ```bash
+          ros2 run enme480_project perspective_gazebo
+          ```
 
           Click the points on the edge of the table in a clockwise order starting from the left-bottom corner. Press `q` when you see the blue dot near the middle cube in a separate window.
 
       * **Terminal/Pane 3:** Once your `main_pipeline` and `block_detection_aruco` scripts are completed, you can use the same `tmux` pane to test your script:
-          ``          ros2 run enme480_project main_pipeline          ``
+
+          ```bash
+          ros2 run enme480_project main_pipeline
+          ```
 
 === "Tests in RAL"
 
@@ -189,69 +235,118 @@ This script is where you will sequence and strategize the pick-and-place process
 
     * Update the repository to be on the latest commit
 
-      ``      cd ~/rosPackages/ENME480_mrc       git checkout .       git pull      ``
+      ```bash
+      cd ~/rosPackages/ENME480_mrc
+      git checkout .
+      git pull
+      ```
 
     * Repeat for the ur3e_enme480 repository
 
       If folder does not exist,
-      ``      cd ~/rosPackages/ENME480_mrc/src       git clone https://github.com/ENME480/ur3e_enme480.git      ``
+
+      ```bash
+      cd ~/rosPackages/ENME480_mrc/src
+      git clone https://github.com/ENME480/ur3e_enme480.git
+      ```
 
       else:
 
-      ``      cd ~/rosPackages/ENME480_mrc/src/enme480_project       git checkout ral-main       git checkout .       git pull      ``
+      ```bash
+      cd ~/rosPackages/ENME480_mrc/src/enme480_project
+      git checkout ral-main
+      git checkout .
+      git pull
+      ```
 
     * Start the container (run the command from the `docker` folder):
-        ``        cd ~/rosPackages/ENME480_mrc/docker         docker compose -f humble-enme480_ur3e-compose.yml run --rm enme480_ur3e-docker        ``
+
+        ```bash
+        cd ~/rosPackages/ENME480_mrc/docker
+        docker compose -f humble-enme480_ur3e-compose.yml run --rm enme480_ur3e-docker
+        ```
     * Once inside the container, build your development workspace:
-        ``        cd enme480_ws         colcon build --symlink-install        ``
+
+        ```bash
+        cd enme480_ws
+        colcon build --symlink-install
+        ```
     * Source your development workspace:
-        ``        source install/setup.bash        ``
+
+        ```bash
+        source install/setup.bash
+        ```
     * Use `tmux` to manage multiple panes. Create 4 panes to work with an UR3e arm:
       * `tmux`      # Start a new session
       * `Ctrl+A b`  # Split horizontally
       * `Ctrl+A v`  # Split vertically
     * Launch the UR3e driver in one of the tmux panes:
-        ``        ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur3e robot_ip:=192.168.77.22 kinematics_params_file:=${HOME}/enme480_ws/config/ur3e_mrc.yaml        ``
+
+        ```bash
+        ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur3e robot_ip:=192.168.77.22 kinematics_params_file:=${HOME}/enme480_ws/config/ur3e_mrc.yaml
+        ```
     * On the teaching pendant start the program that allows ROS2 communication:
         `        Programs-->URCaps-->External Control-->Control_by_MRC_ur3e_pc        `
     * Launch MRC UR3e package in a different `tmux` pane:
-        ``        ros2 launch ur3e_mrc ur3e_enme480.launch        ``
+
+        ```bash
+        ros2 launch ur3e_mrc ur3e_enme480.launch
+        ```
     * Launch your node to move the arm / run your program in another `tmux` pane: `ros2 run {your node name}` or `ros2 launch {your launch file}`
 
     Run the perspective warping code to get a new matrix for your table. Press `q` when you get a blue dot at `(175,175)` in a separate window.
 
-    ``    cd ~/enme480_ws/src/enme480_project/enme480_project     python3 get_perspective_warping_with_aruco.py    ``
+    ```bash
+    cd ~/enme480_ws/src/enme480_project/enme480_project
+    python3 get_perspective_warping_with_aruco.py
+    ```
 
     Testing the `block_detection_aruco` node. You can visualize the marker positions in `rviz` once you run this script.
 
     - In a new terminal in the docker container, launch the camera node:
 
-    ``bash     ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200     ``
+    ```bash
+    ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200 --ros-args --remap image_raw:=/camera
+    ```
 
     #### Troubleshooting:
     If you get a Pydantic error run the following command
 
-    ``bash     sudo pip install pydantic==1.10.9     ``
+    ```bash
+    sudo pip install pydantic==1.10.9
+    ```
 
     Once the camera node is up and running, run the following command in a seperate terminal:
 
-    ``bash     ros2 run enme480_project aruco_tracker     ``
+    ```bash
+    ros2 run enme480_project aruco_tracker
+    ```
 
     It will publish data under two topics `/aruco_detection/image` and `/aruco_detection/positions`
 
     You can view the image using
 
-    ``bash     ros2 run rqt_image_view rqt_image_view     ``
+    ```bash
+    ros2 run rqt_image_view rqt_image_view
+    ```
 
     and it should show the same image in the window as the one you saw with `aruco_detection_test.py`, once you select the topic.
 
     Running the camera node
 
-    ``    ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200    ``
+    ```bash
+    ros2 run usb_cam usb_cam_node_exe --ros-args -p brightness:=200 --ros-args --remap image_raw:=/camera
+    ```
 
     Running the main_pipeline (Call TAs before you run this)
 
-    ``    ros2 run enme480_project main_pipeline    ``
+    ```bash
+    ros2 run enme480_project main_pipeline
+    ```
+
+    Tips for safe testing: 
+    - You can lower the speed of the arm on the tablet (in the bottom middle of the screen) for safer testing
+    - For your first few tests, don't have the robot go directly to the height of the block, add a 20-40mm offset to the height and slowly walk down to the height of the block
 
 ## Submission Requirements
 
